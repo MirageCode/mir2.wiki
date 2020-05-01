@@ -1,0 +1,57 @@
+* Linux development environment setup for SDL client
+  A guide to getting the Mir 2 client to run in a Linux development
+  environment, from the *sdl* branch.
+
+  It is not production ready and should only be used by developers
+  working on cross-platform support for the client.
+
+** Installing dependencies
+*** .NET Core 2.1 SDK and runtime
+    See [[https://docs.microsoft.com/en-us/dotnet/core/install/sdk?pivots=os-linux][Microsoft's documentation]].  Installing with a package manager
+    is best, if available for your distro.
+*** SDL libraries
+    The following libraries are required:
+    - *libSDL2-2.0.so.0*
+    - *libSDL2_ttf-2.0.so.0*
+    - *libSDL2_mixer-2.0.so.0*
+
+    On Debian-based distros (including Ubuntu), these can be installed
+    with:
+    : sudo apt-get install libsdl2-2.0-0 libsdl2-ttf-2.0-0 libsdl2-mixer-2.0-0
+*** Fonts
+    For the time being, the client is hard-coded to use *unifont*.  It
+    can be installed on Debian-based distros with:
+    : sudo apt-get install ttf-unifont
+    Make sure the font exists at the expected path:
+    : ls /usr/share/fonts/truetype/unifont/unifont.ttf
+    The full system path to this font is hard-coded in *Settings.cs*.
+    It can be changed to any TrueType font if *unifont* isn't
+    available at this path.
+** Obtaining game assets
+   The auto-patcher doesn't run on Linux yet.  The easiest solution is
+   to run the auto-patcher on Windows and then copy the resulting
+   directory to the Linux development environment.
+** Mir 2 server
+   The server obviously needs to be running before starting the client
+   and should have "Check for client version" disabled under *Config >
+   Server > Version*.
+
+   It is possible to run the server on Linux via Mono.
+** Building
+   Make sure the *sdl* branch is checked out first.  From the root of
+   the repository:
+   : git checkout sdl
+   And then build the client with:
+   : dotnet build -restore Client/
+** Running
+   From the directory containing the game assets:
+   : dotnet ../mir2/Build/Client/netcoreapp2.1/Client.dll
+   (where ~../mir2/~ is the path to the repository)
+
+   The client seems to open a lot of files at once.  On some systems
+   there is a limit on the number of open files per process and the
+   client might be killed with a "too many open files" error.  Check
+   the output of ~ulimit -a~ for "open files" and increase the limit
+   if necessary with e.g. ~ulimit -n 3072~.  Note that this change is
+   local to the shell environment and will need to be run again after
+   closing and reopening a shell.
