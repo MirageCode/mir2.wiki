@@ -1,9 +1,8 @@
-* Linux development environment setup for SDL client
-  A guide to getting the Mir 2 client to run in a Linux development
-  environment, from the *sdl* branch.
+A guide to getting the Mir 2 client to run in a Linux development
+environment, from the *sdl* branch.
 
-  It is not production ready and should only be used by developers
-  working on cross-platform support for the client.
+It is not production ready and should only be used by developers
+working on cross-platform support for the client.
 
 ** Installing dependencies
 *** .NET Core 2.1 SDK and runtime
