@@ -35,7 +35,7 @@ working on cross-platform support for the client.
    and should have "Check for client version" disabled under *Config >
    Server > Version*.
 
-   It is possible to run the server on Linux via Mono.
+   It is possible to [[https://github.com/MirageCode/mir2/wiki/Linux-development-environment-setup-for-server][run the server on Linux via Mono]].
 ** Building
    Make sure the *sdl* branch is checked out first.  From the root of
    the repository:
