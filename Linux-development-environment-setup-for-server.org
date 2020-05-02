@@ -1,0 +1,45 @@
+A guide to getting the Mir 2 server to run in a Linux development
+environment.
+
+It is intended for development purposes but may be used as a reference
+for other purposes.  It might also work on MacOS.
+
+** Installing dependencies
+*** Mono
+    See the [[https://www.mono-project.com/download/stable/][official Mono install guide]] and install *mono-complete*.
+** Server database setup
+   Download and extract [[https://www.dropbox.com/s/s8dfh949nesexx0/Daneo1989_Server.rar?dl=0][Daneo1989's database]] (rar password: *LOMCN*)
+   into an empty sub-directory named e.g. ~server-root~ (the rar file
+   does not contain a single root directory).
+*** Fix Windows file paths
+    Some paths in files in the Envir directory contain Windows-style
+    backslashes.  These can be fixed by running this from the
+    server-root directory:
+    : find ./Envir -name '*.txt' -exec sed -e '/SystemScripts/ s/\\/\//g' -i '{}' \+
+*** Fix Server.MirDB
+    Server.MirDB contains some filenames with the wrong case which
+    won't work on Linux.  It is also missing some monster data the
+    server won't start without.  Since it is a binary file, a tool to
+    export and import the data is provided on a branch named
+    *database-tool*.  Check this branch out.
+
+    Build the tool from the root of the repository (Mono):
+    : msbuild -restore DatabaseTool/
+    or (.NET Core):
+    : dotnet build -restore DatabaseTool/
+
+    The fixed exported data is provided in the [[https://github.com/MirageCode/mir2-db][mir2-db]] repository.
+    Clone this repository and use the database tool to import the
+    data (Mono):
+    : mono 'Build/Server Tools/DatabaseTool/netcoreapp2.1/DatabaseTool.dll' import ../server-root/Server.MirDB ../mir2-db
+    or (.NET Core):
+    : dotnet 'Build/Server Tools/DatabaseTool/netcoreapp2.1/DatabaseTool.dll' import ../server-root/Server.MirDB ../mir2-db
+    (where ~../server-root/~ is the path to the server-root directory
+    and ~../mir2-db~ is the path to the [[https://github.com/MirageCode/mir2-db][mir2-db]] clone)
+** Building
+   From the root of the repository:
+   : msbuild -restore Server.MirForms/
+** Running
+   From the server-root directory:
+   : mono ../mir2/Build/Server/Server.exe
+   (where ~../mir2/~ is the path to the repository)
